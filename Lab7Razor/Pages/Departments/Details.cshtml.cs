@@ -1,0 +1,3 @@
+using Microsoft.AspNetCore.Mvc;using Microsoft.AspNetCore.Mvc.RazorPages;using Microsoft.EntityFrameworkCore;using Lab7Razor.Data;using Lab7Razor.Models;
+namespace Lab7Razor.Pages.Departments;
+public class DetailsModel(SchoolContext db):PageModel {public Department Item {get;set;}=null!;public async Task<IActionResult> OnGetAsync(int id){var found=await db.Departments.AsNoTracking().FirstOrDefaultAsync(x=>x.DepartmentID==id);if(found==null)return NotFound();Item=found;return Page();}}

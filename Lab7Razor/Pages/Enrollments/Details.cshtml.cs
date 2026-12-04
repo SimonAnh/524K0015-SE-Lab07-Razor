@@ -1,0 +1,3 @@
+using Microsoft.AspNetCore.Mvc;using Microsoft.AspNetCore.Mvc.RazorPages;using Microsoft.EntityFrameworkCore;using Lab7Razor.Data;using Lab7Razor.Models;
+namespace Lab7Razor.Pages.Enrollments;
+public class DetailsModel(SchoolContext db):PageModel {public Enrollment Item {get;set;}=null!;public async Task<IActionResult> OnGetAsync(int id){var found=await db.Enrollments.AsNoTracking().FirstOrDefaultAsync(x=>x.EnrollmentID==id);if(found==null)return NotFound();Item=found;return Page();}}

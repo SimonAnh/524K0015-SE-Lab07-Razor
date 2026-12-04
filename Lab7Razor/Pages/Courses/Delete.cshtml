@@ -1,0 +1,3 @@
+@page "{id:int}"
+@model Lab7Razor.Pages.Courses.DeleteModel
+<h1>Delete Course</h1><dl><dt>CourseID</dt><dd>@Model.Item.CourseID</dd><dt>Title</dt><dd>@Model.Item.Title</dd><dt>Credits</dt><dd>@Model.Item.Credits</dd><dt>DepartmentID</dt><dd>@Model.Item.DepartmentID</dd><div asp-validation-summary="All"></div><form method="post"><input type="hidden" name="id" value="@Model.Item.CourseID"/><button type="submit">Confirm delete</button></form></dl><a asp-page="Index">Back</a>

@@ -1,0 +1,3 @@
+@page
+@model Lab7Razor.Pages.Departments.IndexModel
+<h1>Departments</h1><a class="button" asp-page="Create">Create</a><table><thead><tr><th>DepartmentID</th><th>Name</th><th>Budget</th><th>StartDate</th><th>Actions</th></tr></thead><tbody>@foreach(var item in Model.Items){<tr><td>@item.DepartmentID</td><td>@item.Name</td><td>@item.Budget</td><td>@item.StartDate</td><td><a asp-page="Details" asp-route-id="@item.DepartmentID">Details</a> <a asp-page="Edit" asp-route-id="@item.DepartmentID">Edit</a> <a asp-page="Delete" asp-route-id="@item.DepartmentID">Delete</a></td></tr>}</tbody></table>
